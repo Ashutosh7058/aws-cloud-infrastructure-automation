@@ -1,0 +1,17 @@
+# Terraform local files
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+tfplan
+
+# Sensitive files
+*.pem
+*.key
+credentials
+.aws/
+
+# OS files
+Thumbs.db
+.DS_Store
