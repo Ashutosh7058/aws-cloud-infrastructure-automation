@@ -126,3 +126,26 @@ Amazon CloudWatch is used to monitor EC2 infrastructure performance.
 ![Monitoring Architecture](screenshots/04-monitoring-architecture.png)
 
 ### 5. CloudWatch
+## 5. Amazon CloudWatch Monitoring
+
+Amazon CloudWatch was configured to monitor the performance of the EC2 instance and visualize infrastructure metrics.
+
+### Monitoring Features
+
+- **CPU Utilization:** Monitored EC2 CPU performance.
+- **Network Traffic:** Tracked NetworkIn and NetworkOut metrics.
+- **CloudWatch Dashboard:** Created a custom dashboard for infrastructure monitoring.
+- **CPU Alarm:** Configured an alarm with a threshold above 70% and a 5-minute evaluation period.
+
+### Monitoring Configuration
+
+| Metric | Configuration |
+|---|---|
+| Service | Amazon CloudWatch |
+| CPU Metric | CPUUtilization |
+| Network Metrics | NetworkIn, NetworkOut |
+| Alarm Threshold | Above 70% |
+| Evaluation Period | 5 minutes |
+| Dashboard | Cloud-Infrastructure-monitoring |
+
+**Note:** AWS infrastructure resources were terminated after project completion to avoid ongoing resource costs. Monitoring screenshots are retained in this repository as implementation evidence.
