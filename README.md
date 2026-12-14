@@ -11,17 +11,21 @@ This project demonstrates automated provisioning of AWS cloud infrastructure usi
 
 It includes AWS networking configuration, EC2 deployment, Apache web server hosting, and infrastructure monitoring using Amazon CloudWatch.
 
-The objective is to build practical cloud infrastructure automation skills through hands-on implementation.
+A custom website was deployed and hosted on an Amazon Linux 2023 EC2 instance using the Apache HTTP Server.
+
+The objective is to develop practical cloud infrastructure, Linux administration, AWS networking, and Infrastructure as Code skills through hands-on implementation.
 
 ## 🎯 Project Objectives
 
 - Automate AWS infrastructure provisioning using Terraform.
-- Configure VPC, public subnet and internet connectivity.
+- Configure Virtual Private Cloud (VPC) and public subnet.
+- Establish internet connectivity using an Internet Gateway and route table.
 - Deploy an Amazon Linux 2023 EC2 instance.
+- Configure security groups for controlled network access.
 - Configure Apache HTTP Server.
 - Host a custom website on EC2.
 - Monitor CPU utilization and network traffic using CloudWatch.
-- Configure CloudWatch dashboards and CPU alarms.
+- Configure CloudWatch dashboards and CPU utilization alarms.
 
 ## 🛠️ Technologies Used
 
@@ -29,8 +33,9 @@ The objective is to build practical cloud infrastructure automation skills throu
 |---|---|
 | AWS EC2 | Cloud server hosting |
 | AWS VPC | Network isolation |
-| Public Subnet | Public connectivity |
+| Public Subnet | Public network connectivity |
 | Internet Gateway | Internet access |
+| Route Tables | Network traffic routing |
 | Security Groups | Network access control |
 | Terraform | Infrastructure as Code |
 | Amazon Linux 2023 | Server operating system |
@@ -40,50 +45,67 @@ The objective is to build practical cloud infrastructure automation skills throu
 | Git & GitHub | Version control |
 
 ## 🏗️ Infrastructure Architecture
+
 ### AWS Infrastructure Architecture
 
 ![AWS Infrastructure Architecture](documentation/aws-infrastructure-architecture.png)
 
-```text
-                 Terraform
-                     |
-                     v
-                  AWS VPC
-                     |
-                     v
-                Public Subnet
-                     |
-                     v
-                Internet Gateway
-                     |
-                     v
-                 EC2 Instance
-                     |
-                     v
-              Apache Web Server
-                     |
-                     v
-              Hosted Website
+### Infrastructure Flow
 
-             Amazon CloudWatch
-                     |
-             CPU & Network Metrics
-                     |
-                CPU Alarm
+```text
+                  Terraform
+                      |
+                      v
+                   AWS VPC
+                      |
+          +-----------+-----------+
+          |                       |
+     Public Subnet          Internet Gateway
+          |                       |
+          |                  Route Table
+          |                       |
+          +-----------------------+
+                      |
+                      v
+                 EC2 Instance
+                      |
+                      v
+              Apache Web Server
+                      |
+                      v
+                Hosted Website
+
+
+               Amazon CloudWatch
+                      |
+              +-------+-------+
+              |               |
+          CPU Metrics    Network Metrics
+              |
+           CPU Alarm
 ```
 
 ## 📊 Monitoring & Alerts
 
 Amazon CloudWatch is used to monitor EC2 infrastructure performance.
 
-Configured components:
+### Configured Monitoring Components
 
 - CPU Utilization monitoring.
 - NetworkIn and NetworkOut metrics.
 - CloudWatch monitoring dashboard.
 - High CPU utilization alarm.
-- Alarm threshold: 70%.
-- Evaluation period: 5 minutes.
+
+### CPU Alarm Configuration
+
+| Parameter | Configuration |
+|---|---|
+| Alarm Name | EC2-High-CPU-Utilization |
+| Metric | CPUUtilization |
+| Threshold | Above 70% |
+| Evaluation Period | 5 minutes |
+| Statistic | Average |
+| Resource | EC2 Instance |
 
 ## 🖥️ Project Screenshots
 
@@ -103,64 +125,4 @@ Configured components:
 
 ![Monitoring Architecture](screenshots/04-monitoring-architecture.png)
 
-### 5. CloudWatch Dashboard
-
-![CloudWatch Dashboard](screenshots/05-cloudwatch-dashboard.png)
-
-### 6. CloudWatch CPU Alarm
-
-![CloudWatch CPU Alarm](screenshots/06-cloudwatch-cpu-alarm.png)
-
-### Additional Infrastructure Screenshots
-
-All infrastructure configuration screenshots are available in the `screenshots/` directory.
-
-## 📁 Project Structure
-
-```text
-aws-cloud-infrastructure-automation/
-│
-├── documentation/
-├── screenshots/
-│   ├── 01-homepage.png
-│   ├── 02-Infrastructure-overview.png
-│   ├── 03-technology-stack.png
-│   ├── 04-monitoring-architecture.png
-│   ├── 05-cloudwatch-dashboard.png
-│   ├── 06-cloudwatch-cpu-alarm.png
-│   └── ...
-│
-├── scripts/
-│
-├── terraform/
-│   ├── main.tf
-│   ├── provider.tf
-│   ├── variables.tf
-│   ├── outputs.tf
-│   ├── setup-webserver.sh
-│   └── .terraform.lock.hcl
-│
-├── .gitignore
-└── README.md
-```
-
-## 🚀 Key Learnings
-
-- AWS cloud infrastructure provisioning.
-- Terraform configuration and state management.
-- VPC and subnet networking.
-- EC2 deployment and Linux administration.
-- Apache web server configuration.
-- CloudWatch monitoring and alert configuration.
-- Infrastructure as Code practices.
-- Git and GitHub version control.
-
-## 👨‍💻 Author
-
-**Ashutosh Landage**
-
-Cloud Computing | AWS | Linux | Terraform | Infrastructure Automation
-
----
-
-⭐ If you find this project useful, feel free to explore the repository.
+### 5. CloudWatch
