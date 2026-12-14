@@ -40,6 +40,9 @@ The objective is to build practical cloud infrastructure automation skills throu
 | Git & GitHub | Version control |
 
 ## 🏗️ Infrastructure Architecture
+### AWS Infrastructure Architecture
+
+![AWS Infrastructure Architecture](documentation/aws-infrastructure-architecture.png)
 
 ```text
                  Terraform
