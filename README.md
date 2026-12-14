@@ -125,7 +125,6 @@ Amazon CloudWatch is used to monitor EC2 infrastructure performance.
 
 ![Monitoring Architecture](screenshots/04-monitoring-architecture.png)
 
-### 5. CloudWatch
 ## 5. Amazon CloudWatch Monitoring
 
 Amazon CloudWatch was configured to monitor the performance of the EC2 instance and visualize infrastructure metrics.
